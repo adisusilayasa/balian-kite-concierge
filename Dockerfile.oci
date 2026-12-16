@@ -1,0 +1,13 @@
+# OCI image for Balian Kite Concierge (concierge.balianapp.com).
+FROM node:24-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund && npm cache clean --force
+COPY tsconfig.json ./
+COPY src ./src
+COPY public ./public
+RUN chmod -R a+rX /app && mkdir -p /app/data && chown 995:988 /app/data
+ENV NODE_ENV=production PORT=8130 BIND_HOST=0.0.0.0 PUBLIC_URL=https://concierge.balianapp.com
+EXPOSE 8130
+USER 995:988
+CMD ["node_modules/.bin/tsx", "src/server.ts"]

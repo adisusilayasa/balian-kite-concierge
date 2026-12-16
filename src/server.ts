@@ -452,7 +452,8 @@ app.use("/*", serveStatic({ root: "./public" }));
 serve({
   fetch: app.fetch,
   port: CONFIG.port,
-  hostname: "127.0.0.1",
+  // BIND_HOST lets a container listen on 0.0.0.0 behind a loopback-only port.
+  hostname: process.env.BIND_HOST || "127.0.0.1",
 });
 
-console.log(`Balian Kite Concierge listening on http://127.0.0.1:${CONFIG.port} (${CONFIG.chain.network} / ${CONFIG.chain.symbol})`);
+console.log(`Balian Kite Concierge listening on http://${process.env.BIND_HOST || "127.0.0.1"}:${CONFIG.port} (${CONFIG.chain.network} / ${CONFIG.chain.symbol})`);
