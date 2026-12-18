@@ -63,15 +63,17 @@ function computeBaliTelemetry() {
   };
 }
 
-app.get("/healthz", (c) =>
+const healthHandler = (c: any) =>
   c.json({
     ok: true,
     service: "balian-kite-concierge",
     network: CONFIG.chain.network,
     asset: CONFIG.chain.symbol,
     servConfigured: Boolean(CONFIG.servApiKey),
-  }),
-);
+  });
+
+app.get("/health", healthHandler);
+app.get("/healthz", healthHandler);
 
 app.get("/readyz", async (c) => {
   try {
